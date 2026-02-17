@@ -1,0 +1,52 @@
+user www-data;
+worker_processes auto;
+
+events {
+}
+
+http {
+
+        log_format main '$status' - '$uri';
+        access_log /var/log/nginx/access.log main;
+
+        gzip on;
+        gzip_types text/html;
+        gzip_min_length 1000;
+
+
+        upstream main {
+                server 127.0.0.1;
+
+        }
+
+
+        server {
+
+                listen 80;
+                server_name localhost;
+                set $myvar "avicenna";
+                add_header alitalebi $myvar;
+
+                location /quera {
+
+                        proxy_pass http://main;
+
+                }
+
+
+
+                location / {
+                        root /etc/nginx/myweb;
+
+                }
+
+                location /faradars {
+                        root /etc/nginx/myweb;
+                        autoindex on;
+                        index NO_EXISTENT_INDEX;
+                }
+
+        }
+
+
+}
